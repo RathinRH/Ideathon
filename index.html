@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>IDEATHON 2026 — World War III: Build or Be Replaced</title>
+    <meta name="description" content="Ideathon 2026 — The ultimate innovation battlefield. Where ideas are weapons and breakthroughs are victories.">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor" id="cursor"></div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">IDEATHON</div>
+            <div class="loading-year">2026</div>
+            <div class="radar-wrap">
+                <div class="radar"></div>
+                <div class="radar-ring r1"></div>
+                <div class="radar-ring r2"></div>
+            </div>
+            <p class="loading-status">INITIALIZING GLOBAL WAR SYSTEMS...</p>
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+            <p class="loading-pct" id="loading-pct">0%</p>
+        </div>
+    </div>
+
+    <!-- Nav Bar -->
+    <nav id="navbar">
+        <div class="nav-brand">⬡ IDEATHON <span>2026</span></div>
+        <div class="nav-links">
+            <a href="#mission-brief" onclick="scrollToSection('mission-brief')">Mission</a>
+            <a href="#why-join" onclick="scrollToSection('why-join')">Intel</a>
+            <a href="#timeline" onclick="scrollToSection('timeline')">Timeline</a>
+            <a href="#registration" onclick="scrollToSection('registration')">Enlist</a>
+        </div>
+        <button class="nav-cta" onclick="scrollToSection('registration')">ENLIST NOW</button>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">&#9776;</button>
+    </nav>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="nav-drawer" id="nav-drawer">
+        <button class="drawer-close" id="drawer-close" aria-label="Close menu">&#10005;</button>
+        <a href="#" onclick="scrollToSection('mission-brief'); closeDrawer()">Mission Brief</a>
+        <a href="#" onclick="scrollToSection('why-join'); closeDrawer()">Strategic Intel</a>
+        <a href="#" onclick="scrollToSection('timeline'); closeDrawer()">Operation Timeline</a>
+        <a href="#" onclick="scrollToSection('rules'); closeDrawer()">Rules</a>
+        <a href="#" onclick="scrollToSection('registration'); closeDrawer()">Enlist Now</a>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- HERO SECTION                                -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="hero" class="section">
+        <canvas id="war-canvas"></canvas>
+        <div class="scanlines"></div>
+        <div class="vignette"></div>
+
+        <div class="hero-content">
+            <div class="classified-tag">&#9632; CLASSIFIED — OPERATION IDEATHON 2026 &#9632;</div>
+            
+            <div class="cinematic-title-area">
+                <!-- Part 1: WW3 Reveal -->
+                <div class="title-row row-1">
+                    <h1 id="title-ww3" style="clip-path: polygon(50% 0, 50% 0, 50% 100%, 50% 100%);">
+                        WORLD WAR 
+                        <span class="iii-wrapper">
+                            <svg class="iii-missile" viewBox="0 0 24 80">
+                                <path d="M12,0 L9,15 L9,55 L15,55 L15,15 Z M9,40 L4,55 L9,55 Z M15,40 L20,55 L15,55 Z" fill="#fff"/>
+                                <path class="iii-flame" d="M10,55 Q12,70 14,55 Z"/>
+                            </svg>
+                            <svg class="iii-missile" viewBox="0 0 24 80">
+                                <path d="M12,0 L9,15 L9,55 L15,55 L15,15 Z M9,40 L4,55 L9,55 Z M15,40 L20,55 L15,55 Z" fill="#fff"/>
+                                <path class="iii-flame" d="M10,55 Q12,70 14,55 Z"/>
+                            </svg>
+                            <svg class="iii-missile" viewBox="0 0 24 80">
+                                <path d="M12,0 L9,15 L9,55 L15,55 L15,15 Z M9,40 L4,55 L9,55 Z M15,40 L20,55 L15,55 Z" fill="#fff"/>
+                                <path class="iii-flame" d="M10,55 Q12,70 14,55 Z"/>
+                            </svg>
+                        </span>
+                    </h1>
+                </div>
+                
+                <!-- Part 2: Build or Be Replaced Reveal -->
+                <div class="title-row row-2">
+                    <h1 id="title-build" style="opacity: 0; transform: scale(0.8);">
+                        <span class="text-build">BUILD</span> 
+                        <span class="text-or">OR BE</span> 
+                        <span class="text-replaced">REPLACED</span>
+                    </h1>
+                    
+                    <div id="missile-left" class="cinematic-missile left">
+                        <div class="missile-flame"></div>
+                        <div class="mimo-rocket">
+                            <div class="rocket-fin top"></div>
+                            <div class="rocket-body"><span class="mimo-text">MIMO</span></div>
+                            <div class="rocket-warhead"></div>
+                            <div class="rocket-fin bottom"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="missile-right" class="cinematic-missile right">
+                        <div class="mimo-rocket">
+                            <div class="rocket-fin top"></div>
+                            <div class="rocket-warhead"></div>
+                            <div class="rocket-body"><span class="mimo-text">MIMO</span></div>
+                            <div class="rocket-fin bottom"></div>
+                        </div>
+                        <div class="missile-flame"></div>
+                    </div>
+                    
+                    <div id="missile-explosion" class="cinematic-explosion"></div>
+                </div>
+            </div>
+            <p class="hero-subtitle">
+                This is not a war of weapons — it is a war of <span class="highlight">ideas</span>.<br>
+                Innovate. Collaborate. <em>Conquer.</em>
+            </p>
+            <div class="hero-actions">
+                <button class="cta-button primary" id="enter-btn" onclick="scrollToSection('mission-brief')">
+                    <span>Enter Command Center</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+                <button class="cta-button secondary" onclick="scrollToSection('registration')">Enlist Now</button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><span class="stat-num">500+</span><span class="stat-label">Warriors</span></div>
+                <div class="stat-divider"></div>
+                <div class="stat"><span class="stat-num">48h</span><span class="stat-label">Battlefield</span></div>
+                <div class="stat-divider"></div>
+                <div class="stat"><span class="stat-num">₹1L+</span><span class="stat-label">Prize Pool</span></div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>SCROLL FOR BRIEFING</span>
+            <div class="arrow-wrap"><div class="arrow"></div><div class="arrow"></div></div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- MISSION BRIEF                               -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="mission-brief" class="section">
+        <div class="container">
+            <div class="section-label">// OPERATION BRIEF</div>
+            <h2 class="section-title">Mission Brief</h2>
+            <div class="brief-content">
+                <div class="brief-text">
+                    <p>Ideathon 2026 is not just an event — it's a <strong>strategic operation</strong> where innovators, creators, and visionaries converge to wage war against stagnation.</p>
+                    <p>In this innovation battlefield, <strong>ideas are weapons</strong>, collaboration is strategy, and breakthroughs are victories. Your mission: forge solutions that shape the future.</p>
+                    <div class="brief-badges">
+                        <span class="badge">⚡ 48-Hour Sprint</span>
+                        <span class="badge">🧠 Cross-Domain</span>
+                        <span class="badge">🏅 Expert Mentors</span>
+                    </div>
+                </div>
+                <div class="brief-visual">
+                    <div class="tactical-map">
+                        <div class="map-grid"></div>
+                        <div class="map-pulse"></div>
+                        <div class="map-crosshair">
+                            <div class="ch-h"></div>
+                            <div class="ch-v"></div>
+                            <div class="ch-ring r1"></div>
+                            <div class="ch-ring r2"></div>
+                        </div>
+                        <div class="map-label">TARGET ZONE</div>
+                        <div class="map-coords">23.5°N &nbsp; 87.3°E</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- WHY JOIN                                    -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="why-join" class="section">
+        <div class="container">
+            <div class="section-label">// STRATEGIC INTEL</div>
+            <h2 class="section-title">Why Join the War?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card" data-index="0">
+                    <div class="card-glow"></div>
+                    <div class="card-icon">🎯</div>
+                    <h3>Strategic Networking</h3>
+                    <p>Connect with elite innovators in a tactical alliance that extends well beyond the event.</p>
+                    <div class="card-tag">NETWORK</div>
+                </div>
+                <div class="benefit-card" data-index="1">
+                    <div class="card-glow"></div>
+                    <div class="card-icon">🏆</div>
+                    <h3>Victory Rewards</h3>
+                    <p>Compete for cash prizes, recognition, and the glory of being an innovation champion.</p>
+                    <div class="card-tag">₹1L+ POOL</div>
+                </div>
+                <div class="benefit-card" data-index="2">
+                    <div class="card-glow"></div>
+                    <div class="card-icon">🚀</div>
+                    <h3>Launchpad for Ideas</h3>
+                    <p>Transform concepts into reality with expert mentorship, industry connections, and resources.</p>
+                    <div class="card-tag">MENTORSHIP</div>
+                </div>
+                <div class="benefit-card" data-index="3">
+                    <div class="card-glow"></div>
+                    <div class="card-icon">🌍</div>
+                    <h3>Global Impact</h3>
+                    <p>Build solutions that address real-world challenges and create lasting global change.</p>
+                    <div class="card-tag">IMPACT</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- TIMELINE                                    -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="timeline" class="section">
+        <div class="container">
+            <div class="section-label">// OPERATION PHASES</div>
+            <h2 class="section-title">Operation Timeline</h2>
+            <div class="timeline-container">
+                <div class="timeline-item">
+                    <div class="timeline-marker"><span>01</span></div>
+                    <div class="timeline-content">
+                        <div class="phase-tag">PHASE I</div>
+                        <h3>Reconnaissance</h3>
+                        <p>Registration opens. Gather intelligence on challenges and assemble your squad.</p>
+                        <span class="date">📅 Jan 2026</span>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"><span>02</span></div>
+                    <div class="timeline-content">
+                        <div class="phase-tag">PHASE II</div>
+                        <h3>Deployment</h3>
+                        <p>Teams assemble and begin ideation warfare. Problem statements revealed.</p>
+                        <span class="date">📅 Feb 2026</span>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"><span>03</span></div>
+                    <div class="timeline-content">
+                        <div class="phase-tag">PHASE III</div>
+                        <h3>Engagement</h3>
+                        <p>48-hour intense development and prototyping battle begins. All units active.</p>
+                        <span class="date">📅 Mar 2026</span>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker active-marker"><span>04</span></div>
+                    <div class="timeline-content active-content">
+                        <div class="phase-tag final-tag">PHASE IV — FINAL</div>
+                        <h3>Victory Day</h3>
+                        <p>Grand presentations, expert judging, and the glorious awards ceremony.</p>
+                        <span class="date">📅 Oct 24, 2026</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- RULES                                       -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="rules" class="section">
+        <div class="container">
+            <div class="section-label">// RULES OF ENGAGEMENT</div>
+            <h2 class="section-title">Battlefield Protocols</h2>
+            <div class="rules-grid">
+                <div class="rule-item">
+                    <div class="rule-num">01</div>
+                    <h3>Honor Code</h3>
+                    <p>Maintain integrity in all interactions. Plagiarism is treason and will result in disqualification.</p>
+                </div>
+                <div class="rule-item">
+                    <div class="rule-num">02</div>
+                    <h3>Team Dynamics</h3>
+                    <p>2–5 members per squad. Collaborate effectively. Every soldier is crucial to victory.</p>
+                </div>
+                <div class="rule-item">
+                    <div class="rule-num">03</div>
+                    <h3>Innovation Ethics</h3>
+                    <p>All solutions must be original, ethical, and beneficial. No off-the-shelf plagiarism.</p>
+                </div>
+                <div class="rule-item">
+                    <div class="rule-num">04</div>
+                    <h3>Timeline Adherence</h3>
+                    <p>Deadlines are orders. Strategic timing is the difference between victory and defeat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- REGISTRATION                                -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="registration" class="section">
+        <div class="container">
+            <div class="section-label">// RECRUIT PORTAL</div>
+            <h2 class="section-title">Enlist Now</h2>
+            <div class="registration-form">
+                <p>Ready to join the war? Fill out the intel below to enlist in <strong>Ideathon 2026</strong>.</p>
+                <div class="form-placeholder">
+                    <iframe src="https://docs.google.com/forms/d/e/YOUR_FORM_ID/viewform?embedded=true" width="100%"
+                        height="600" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- CONTACT                                     -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-label">// COMMAND CHANNEL</div>
+            <h2 class="section-title">Contact HQ</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">🏛</div>
+                    <h3>Headquarters</h3>
+                    <p>Ideathon Command Center<br>123 Innovation Blvd<br>Tech City, TC 12345</p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📡</div>
+                    <h3>Communications</h3>
+                    <p>command@ideathon2026.com<br>+91 98765 43210</p>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">🛰</div>
+                    <h3>Intelligence Feed</h3>
+                    <p>Follow for mission updates<br>@Ideathon2026</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- FOOTER                                      -->
+    <!-- ═══════════════════════════════════════════ -->
+    <footer id="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">⬡ IDEATHON <span>2026</span></div>
+            <p class="footer-text">A battlefield of innovation. Build or be replaced.</p>
+            <p class="footer-copy">&copy; 2026 Ideathon. All rights reserved. Classified.</p>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- COUNTDOWN TIMER (sticky bottom on mobile)   -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div id="countdown-timer">
+        <div class="countdown-content">
+            <h3>T-MINUS DEPLOYMENT</h3>
+            <div class="countdown">
+                <div class="time-unit"><span id="days">00</span><span class="unit-label">Days</span></div>
+                <div class="time-sep">:</div>
+                <div class="time-unit"><span id="hours">00</span><span class="unit-label">Hrs</span></div>
+                <div class="time-sep">:</div>
+                <div class="time-unit"><span id="minutes">00</span><span class="unit-label">Min</span></div>
+                <div class="time-sep">:</div>
+                <div class="time-unit"><span id="seconds">00</span><span class="unit-label">Sec</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
